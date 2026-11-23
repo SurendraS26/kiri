@@ -5,17 +5,26 @@ This `setup-env.md` will guide you on how to setup up an environment to build an
 
 > Note: Debian is recommended for this project cause we rely on a stable releases.
 
-QEMU/KVM Setup
---------------
+QEMU/KVM Setup for Arch
+-----------------------
+
+Update and Upgrade your Arch System
+```sh
+doas pacman -Syu
+```
+Install the qemu/kvm packages
+```sh
+doas pacman -S qemu-full
+```
 
 Create the virtual disk image for qemu.
 ```sh
-> qemu-img create -f qcow2 debian.qcow2 256G
+qemu-img create -f qcow2 debian.qcow2 256G
 ```
 
 Open an editor and create a file named `boot.sh`.
 ```sh
-> editor boot.sh
+editor boot.sh
 ```
 
 Copy and Paste the below script in `boot.sh`.
@@ -36,6 +45,6 @@ qemu-system-x86_64 \
 
 Make it executable and run the script to boot the virtual machine.
 ```sh
-> chmod +x boot.sh
-> ./boot.sh
+chmod +x boot.sh
+./boot.sh
 ```
