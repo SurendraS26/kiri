@@ -2,7 +2,7 @@ import gi
 gi.require_version("Gtk","4.0")
 gi.require_version("Adw","1")
 
-from gi_repository import Gtk,Adw
+from gi_repository import Gtk, Adw
 from window import KiriWindow
 
 class KiriApplication(Adw.Application):
