@@ -1,9 +1,11 @@
 import gi
-gi.require_version("Gtk","4.0")
-gi.require_version("Adw","1")
 
-from gi_repository import Gtk, Adw
+gi.require_version("Gtk", "4.0")
+gi.require_version("Adw", "1")
+
+from gi.repository import Gtk, Adw
 from window import KiriWindow
+
 
 class KiriApplication(Adw.Application):
     def __init__(self):
@@ -13,6 +15,6 @@ class KiriApplication(Adw.Application):
         window = KiriWindow(application=self)
         window.present()
 
+
 app = KiriApplication()
 app.run()
-
